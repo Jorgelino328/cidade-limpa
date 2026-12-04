@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bg6n448770rg4"]
+
+[ext_resource type="PackedScene" uid="uid://dpqrpdiirbftg" path="res://Scenes/TrashCans/trash_can.tscn" id="2_hb2xm"]
+[ext_resource type="PackedScene" uid="uid://dladf2egp8bt5" path="res://Scenes/Trash/Plastic/bottle.tscn" id="3_ak5v8"]
+
+[node name="TestScene" type="Node2D" unique_id=468569370]
+metadata/_edit_lock_ = true
+
+[node name="TrashCan" parent="." unique_id=337200362 instance=ExtResource("2_hb2xm")]
+position = Vector2(631.99994, 242)
+scale = Vector2(10, 10)
+
+[node name="Bottle" parent="." unique_id=708426289 instance=ExtResource("3_ak5v8")]
+position = Vector2(399, 284)
+scale = Vector2(3, 3)
