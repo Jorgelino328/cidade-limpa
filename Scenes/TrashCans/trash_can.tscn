@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://dpqrpdiirbftg"]
 
 [ext_resource type="Script" uid="uid://cnxr0owsywu3x" path="res://Scenes/TrashCans/trash_can.gd" id="1_j8x2a"]
-[ext_resource type="Texture2D" uid="uid://bhugvtt3f724d" path="res://Assets/Lixeiras/lixeira-vermelha.png" id="2_j8x2a"]
+[ext_resource type="Texture2D" uid="uid://cblb8o5ko77w1" path="res://Assets/Custom/lixeiras.png" id="2_j8x2a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j8x2a"]
-size = Vector2(22, 28)
+size = Vector2(8, 15)
 
 [node name="TrashCan" type="Area2D" unique_id=923974799]
 texture_filter = 1
@@ -12,10 +12,13 @@ script = ExtResource("1_j8x2a")
 
 [node name="BinSprite" type="Sprite2D" parent="." unique_id=1964705670]
 texture = ExtResource("2_j8x2a")
-hframes = 2
+hframes = 4
+vframes = 3
+metadata/_edit_group_ = true
 
 [node name="BinShape" type="CollisionShape2D" parent="." unique_id=2140107562]
-position = Vector2(0, 8)
+position = Vector2(0, 0.5)
 shape = SubResource("RectangleShape2D_j8x2a")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="area_exited" from="." to="." method="_on_area_exited"]

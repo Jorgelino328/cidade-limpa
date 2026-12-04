@@ -17,6 +17,7 @@ config/icon="res://icon.svg"
 [autoload]
 
 MouseState="*uid://dyan23c7finme"
+TrashTypes="*uid://34i1np3y772a"
 
 [input]
 

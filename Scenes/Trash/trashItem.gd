@@ -1,11 +1,9 @@
 class_name TrashItem extends Area2D
 
-enum Type {PLASTIC,PAPER,GLASS,METAL,ORGANIC}
-
-@export var trash_type : Type
+@export var trash_type : TrashTypes.Type
 
 var draggable = false
-var is_droppable = false
+var in_trashcan = false
 var body_ref
 var offset : Vector2
 var initialPos : Vector2
@@ -20,12 +18,12 @@ func _process(delta: float) -> void:
 			global_position = get_global_mouse_position()
 		elif Input.is_action_just_released("left_mouse_click"):
 			MouseState.is_dragging = false
-			var tween = get_tree().create_tween()
-			if is_droppable:
-				tween.tween_property(self,"position",body_ref.position,0.2).set_ease(Tween.EASE_OUT)
+			if in_trashcan:
+				if body_ref.trash_type == trash_type:
+					body_ref.emit_signal("correct_trash",trash_type)
+				else:
+					body_ref.emit_signal("incorrect_trash",trash_type)
 				queue_free()
-			else:
-				tween.tween_property(self,"global_position",initialPos,0.2).set_ease(Tween.EASE_OUT)
 
 
 func _on_mouse_entered() -> void:
