@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://bh60rwxe62w82"]
+
+[ext_resource type="Script" uid="uid://bnlta7g34urx" path="res://Scenes/Trash/Glass/Jar/jar.gd" id="1_w4u0t"]
+[ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="2_gfejv"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
+size = Vector2(20, 53)
+
+[node name="GlassBottle" type="Area2D" unique_id=708426289]
+texture_filter = 1
+script = ExtResource("1_w4u0t")
+
+[node name="TrashSprite" type="Sprite2D" parent="." unique_id=1394948295]
+texture = ExtResource("2_gfejv")
+region_enabled = true
+region_rect = Rect2(242.07912, 10.821709, 18.576157, 53.231224)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919047460]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_aqrox")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

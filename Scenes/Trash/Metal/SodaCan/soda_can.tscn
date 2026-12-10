@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://pycdaac6q0nx"]
+
+[ext_resource type="Script" uid="uid://08mbhc78hvvo" path="res://Scenes/Trash/Metal/SodaCan/soda_can.gd" id="1_c6ukk"]
+[ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="2_jou3w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
+size = Vector2(21, 36)
+
+[node name="SodaCan" type="Area2D" unique_id=708426289]
+texture_filter = 1
+script = ExtResource("1_c6ukk")
+
+[node name="TrashSprite" type="Sprite2D" parent="." unique_id=1394948295]
+texture = ExtResource("2_jou3w")
+region_enabled = true
+region_rect = Rect2(352.48468, 28.346405, 19.627686, 35.706528)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919047460]
+position = Vector2(-0.5, -1)
+shape = SubResource("RectangleShape2D_aqrox")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

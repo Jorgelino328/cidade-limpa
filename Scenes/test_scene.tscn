@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://bg6n448770rg4"]
 
 [ext_resource type="PackedScene" uid="uid://dpqrpdiirbftg" path="res://Scenes/TrashCans/trash_can.tscn" id="2_hb2xm"]
-[ext_resource type="PackedScene" uid="uid://dladf2egp8bt5" path="res://Scenes/Trash/Plastic/bottle.tscn" id="3_ak5v8"]
+[ext_resource type="PackedScene" uid="uid://dladf2egp8bt5" path="res://Scenes/Trash/Plastic/Bottle/bottle.tscn" id="3_ak5v8"]
 
 [node name="TestScene" type="Node2D" unique_id=468569370]
 metadata/_edit_lock_ = true

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://c8poi8aufaj08"]
+
+[ext_resource type="Script" uid="uid://gyu6pgbdih3b" path="res://Scenes/Trash/Paper/PaperBag/paper_bag.gd" id="1_uch1b"]
+[ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="2_wshio"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
+size = Vector2(36.5, 48.5)
+
+[node name="PaperBag" type="Area2D" unique_id=708426289]
+texture_filter = 1
+script = ExtResource("1_uch1b")
+
+[node name="TrashSprite" type="Sprite2D" parent="." unique_id=1394948295]
+texture = ExtResource("2_wshio")
+region_enabled = true
+region_rect = Rect2(205.27725, 14.650135, 34.6989, 48.044674)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919047460]
+position = Vector2(0.75, 0.75)
+shape = SubResource("RectangleShape2D_aqrox")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

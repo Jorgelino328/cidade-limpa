@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://dladf2egp8bt5"]
 
 [ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="1_78e1i"]
-[ext_resource type="Script" uid="uid://bwa3nuxhsycg1" path="res://Scenes/Trash/Plastic/bottle.gd" id="1_aqrox"]
+[ext_resource type="Script" uid="uid://bwa3nuxhsycg1" path="res://Scenes/Trash/Plastic/Bottle/bottle.gd" id="1_aqrox"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
 size = Vector2(20, 47)

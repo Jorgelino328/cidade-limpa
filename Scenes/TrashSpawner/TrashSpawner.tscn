@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://d10fqdfj842xq"]
+
+[ext_resource type="Script" uid="uid://hn4fnyuarusq" path="res://Scenes/TrashSpawner/trash_spawner.gd" id="1_hhrir"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_s8sii"]
+size = Vector2(252, 236)
+
+[node name="TrashSpawner" type="Area2D" unique_id=20065892]
+rotation = 0.002428183
+script = ExtResource("1_hhrir")
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=936559688]
+shape = SubResource("RectangleShape2D_s8sii")
+
+[node name="SpawnTimer" type="Timer" parent="." unique_id=263159468]
+wait_time = 5.0
+autostart = true
+
+[connection signal="timeout" from="SpawnTimer" to="." method="_on_spawn_timer_timeout"]
