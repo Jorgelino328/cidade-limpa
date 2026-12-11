@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://duyl050sxp3k4"]
+
+[ext_resource type="Script" uid="uid://dw5gvuulhwnnx" path="res://Scenes/Menus/home.gd" id="1_yy710"]
+[ext_resource type="PackedScene" uid="uid://b1gv31ijudbe2" path="res://Scenes/Map/mapa_cidade.tscn" id="2_dgkw0"]
+[ext_resource type="FontFile" uid="uid://bivphqhhghg50" path="res://Assets/PressStart2P-Regular.ttf" id="3_crrm8"]
+[ext_resource type="Script" uid="uid://cttlfgwdnwma7" path="res://Scenes/Menus/home_camera.gd" id="4_xp7ns"]
+
+[sub_resource type="Theme" id="Theme_87jx6"]
+default_font = ExtResource("3_crrm8")
+
+[node name="home" type="Control" unique_id=1527589262]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_yy710")
+
+[node name="MapaCidade" parent="." unique_id=889191300 instance=ExtResource("2_dgkw0")]
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1932158843]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=989053427]
+offset_right = 1152.0
+offset_bottom = 656.0
+color = Color(0.16371092, 0.06828936, 0.013252706, 0.48235294)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1548370367]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -55.5
+offset_top = -46.5
+offset_right = 55.5
+offset_bottom = 46.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = SubResource("Theme_87jx6")
+theme_override_constants/separation = 40
+
+[node name="Label" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1206552505]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "TENTE NOVAMENTE"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=816841725]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "A quantidade de lixo cresceu rápido demais.
+Tente novamente! Seja mais rápido e lembre que
+os moradores te ajudam quando vêem a cidade
+limpa"
+horizontal_alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/VBoxContainer" unique_id=1036400404]
+custom_minimum_size = Vector2(540, 0)
+layout_mode = 2
+size_flags_horizontal = 4
+
+[node name="Jogar" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=533996405]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "JOGAR NOVAMENTE"
+
+[node name="Sair" type="Button" parent="CanvasLayer/VBoxContainer/VBoxContainer" unique_id=2092199712]
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "SAIR DO JOGO"
+
+[node name="home_camera" type="Camera2D" parent="." unique_id=221815721]
+zoom = Vector2(1.5, 1.5)
+script = ExtResource("4_xp7ns")
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/VBoxContainer/Jogar" to="." method="_on_jogar_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer/VBoxContainer/Sair" to="." method="_on_sair_pressed"]

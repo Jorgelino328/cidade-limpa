@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="CidadeLimpa"
+run/main_scene="uid://b3ta2kf5ucuw2"
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
 
@@ -18,6 +19,7 @@ config/icon="res://icon.svg"
 
 MouseState="*uid://dyan23c7finme"
 TrashTypes="*uid://34i1np3y772a"
+Transition="*uid://684nbjy8x0yq"
 
 [display]
 
