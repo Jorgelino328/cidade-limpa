@@ -70,6 +70,8 @@ script = ExtResource("1_5yls4")
 metadata/_edit_vertical_guides_ = [-1.0, 1153.0, 1152.0]
 metadata/_edit_horizontal_guides_ = [0.0, 656.0]
 
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1662592015]
+
 [node name="TrashZone" type="Node" parent="." unique_id=684082840]
 
 [node name="ZoomingCamera2D" type="Camera2D" parent="." unique_id=144933581]
