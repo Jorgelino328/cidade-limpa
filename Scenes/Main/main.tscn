@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3ta2kf5ucuw2"]
 
 [ext_resource type="PackedScene" uid="uid://b1gv31ijudbe2" path="res://Scenes/Map/mapa_cidade.tscn" id="1_1r6ip"]
+[ext_resource type="Script" uid="uid://bgv8gq4f1r2nd" path="res://Scenes/Main/main.gd" id="1_5yls4"]
 [ext_resource type="Script" uid="uid://e3cgnhhth14n" path="res://Scenes/Main/zooming_camera_2d.gd" id="1_qw60k"]
 [ext_resource type="Script" uid="uid://bp0w2posgbprg" path="res://Scenes/Main/npc_handler.gd" id="2_qw60k"]
 
@@ -65,8 +66,11 @@ _data = {
 point_count = 29
 
 [node name="Main" type="Node2D" unique_id=864100458]
+script = ExtResource("1_5yls4")
 metadata/_edit_vertical_guides_ = [-1.0, 1153.0, 1152.0]
 metadata/_edit_horizontal_guides_ = [0.0, 656.0]
+
+[node name="TrashZone" type="Node" parent="." unique_id=684082840]
 
 [node name="ZoomingCamera2D" type="Camera2D" parent="." unique_id=144933581]
 position = Vector2(576, 327)

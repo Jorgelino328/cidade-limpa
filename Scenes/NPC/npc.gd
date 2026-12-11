@@ -4,7 +4,6 @@ extends PathFollow2D
 @onready var anim := $AnimationPlayer
 @onready var spawner := $NPCSprite/TrashSpawner
 var speed = 10
-
 var _prev_x: float
 
 func _ready() -> void:
@@ -28,3 +27,10 @@ func _process(delta):
 func _on_litter():
 	anim.play("litter")
 	anim.queue("walk")
+	
+func update_influence(influence):
+	if influence < 5:
+		var new_timer = clamp(influence+5,5,10)
+		spawner.timer_update(new_timer)
+	else:
+		spawner.cleaning_mode = true

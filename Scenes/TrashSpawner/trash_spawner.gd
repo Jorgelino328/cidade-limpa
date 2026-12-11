@@ -1,5 +1,9 @@
 extends Node2D
 
+
+@onready var trash_cleaner = $TrashCleaner
+@onready var timer = $SpawnTimer
+
 @onready var trash_1  = load("res://Scenes/Trash/Glass/BeerBottle/beer_bottle.tscn") 
 @onready var trash_2  = load("res://Scenes/Trash/Glass/GlassBottle/glass_bottle.tscn") 
 @onready var trash_3  = load("res://Scenes/Trash/Glass/Jar/jar.tscn") 
@@ -18,14 +22,27 @@ extends Node2D
 	trash_5,trash_6,trash_7,trash_8,
 	trash_9,trash_10,trash_11,trash_12]
 	
+var cleaning_mode = false
+
 signal litter
 	
 func _on_spawn_timer_timeout() -> void:
-	emit_signal("litter")
-	var trash_index = randi_range(0,11)
-	var trash_instance = rand_trash[trash_index].instantiate() 
-	var parent_ref = get_parent()
-	trash_instance.scale = parent_ref.scale/5
-	get_tree().get_root().add_child(trash_instance)
-	trash_instance.global_position = parent_ref.global_position
+	if !cleaning_mode:
+		emit_signal("litter")
+		var trash_index = randi_range(0,11)
+		var trash_instance = rand_trash[trash_index].instantiate() 
+		var parent_ref = get_parent()
+		trash_instance.scale = parent_ref.scale/5
+		var trash_zone = get_tree().root.get_node("Main").get_node("TrashZone")
+		trash_zone.add_child(trash_instance)
+		trash_instance.global_position = parent_ref.global_position
 	
+func timer_update(new_timer):
+	timer.wait_time = new_timer
+
+func _on_trash_cleaner_area_entered(area: Area2D) -> void:
+	if cleaning_mode and area is TrashItem:
+		emit_signal("litter")
+		if area.draggable:
+			MouseState.is_dragging = false
+			area.queue_free()

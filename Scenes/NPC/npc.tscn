@@ -81,8 +81,8 @@ texture = ExtResource("1_3am0f")
 hframes = 12
 vframes = 13
 
-[node name="TrashSpawner" parent="NPCSprite" unique_id=20065892 instance=ExtResource("3_0s07e")]
-position = Vector2(39.000004, 2.0000002)
+[node name="TrashSpawner" parent="NPCSprite" unique_id=910776127 instance=ExtResource("3_0s07e")]
+scale = Vector2(2, 2)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=915940215]
 libraries/ = SubResource("AnimationLibrary_aqj1y")

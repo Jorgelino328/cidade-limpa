@@ -23,6 +23,10 @@ TrashTypes="*uid://34i1np3y772a"
 
 window/stretch/mode="viewport"
 
+[editor_plugins]
+
+enabled=PackedStringArray("res://addons/donut_collision_polygon2D/plugin.cfg")
+
 [input]
 
 left_mouse_click={

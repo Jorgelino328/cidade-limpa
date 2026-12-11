@@ -7,16 +7,21 @@ extends Node2D
 
 var _available_coords: Array[Vector2] = []
 
+signal populate_map
+
 func _ready() -> void:
 	reset_sprite_pool()
+	call_deferred("_spawn_npcs")
+
+func _spawn_npcs() -> void:
 	for n in npc_amount:
 		var npc_inst = npc.instantiate()
 		var spwn_max = spawner_node.get_child_count()
-		var rand_child = randi_range(0,spwn_max-1)
+		var rand_child = randi_range(0, spwn_max - 1)
 		var spawn_point = spawner_node.get_child(rand_child)
 		spawn_point.add_child(npc_inst)
 		npc_inst.get_child(0).frame_coords = get_sprite()
-		
+		populate_map.emit(npc_inst)
 	
 func get_sprite() -> Vector2:
 	if _available_coords.is_empty():
