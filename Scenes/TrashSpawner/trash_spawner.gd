@@ -1,8 +1,4 @@
-extends Area2D
-
-@onready var spawn_shape: CollisionShape2D = $CollisionShape2D
-@onready var rectangle := spawn_shape.shape as RectangleShape2D
-@onready var half_size := rectangle.size * 0.5
+extends Node2D
 
 @onready var trash_1  = load("res://Scenes/Trash/Glass/BeerBottle/beer_bottle.tscn") 
 @onready var trash_2  = load("res://Scenes/Trash/Glass/GlassBottle/glass_bottle.tscn") 
@@ -22,13 +18,14 @@ extends Area2D
 	trash_5,trash_6,trash_7,trash_8,
 	trash_9,trash_10,trash_11,trash_12]
 	
+signal litter
+	
 func _on_spawn_timer_timeout() -> void:
+	emit_signal("litter")
 	var trash_index = randi_range(0,11)
 	var trash_instance = rand_trash[trash_index].instantiate() 
-	var random_point := Vector2(
-		randf_range(-half_size.x, half_size.x),
-		randf_range(-half_size.y, half_size.y)
-	)
-	
-	trash_instance.position = random_point
+	var parent_ref = get_parent()
+	trash_instance.scale = parent_ref.scale/5
 	get_tree().get_root().add_child(trash_instance)
+	trash_instance.global_position = parent_ref.global_position
+	

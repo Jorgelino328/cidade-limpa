@@ -2,12 +2,15 @@ extends PathFollow2D
 
 @onready var sprite := $NPCSprite 
 @onready var anim := $AnimationPlayer
-@export var speed = 10
+@onready var spawner := $NPCSprite/TrashSpawner
+var speed = 10
 
 var _prev_x: float
 
 func _ready() -> void:
+	speed = randf_range(8,15)
 	_prev_x = global_position.x
+	spawner.litter.connect(_on_litter)
 	anim.play("walk")
 	
 	
@@ -21,3 +24,7 @@ func _process(delta):
 		sprite.flip_h = false
 		
 	_prev_x = global_position.x
+	
+func _on_litter():
+	anim.play("litter")
+	anim.queue("walk")
