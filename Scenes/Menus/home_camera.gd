@@ -1,6 +1,6 @@
 extends Camera2D
 
-@export var speed: float = 0.2
+@export var speed: float = 0.1
 @export var pan_range: Vector2 = Vector2(180.0, 100.0)
 @export var map_center: Vector2 = Vector2(576.0, 328.0)
 
