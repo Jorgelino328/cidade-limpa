@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b3ta2kf5ucuw2"]
 
 [ext_resource type="PackedScene" uid="uid://b1gv31ijudbe2" path="res://Scenes/Map/mapa_cidade.tscn" id="1_1r6ip"]
+[ext_resource type="Script" uid="uid://e3cgnhhth14n" path="res://Scenes/Main/zooming_camera_2d.gd" id="1_qw60k"]
 [ext_resource type="Script" uid="uid://bp0w2posgbprg" path="res://Scenes/Main/npc_handler.gd" id="2_qw60k"]
 
 [sub_resource type="Curve2D" id="Curve2D_lixft"]
@@ -64,8 +65,20 @@ _data = {
 point_count = 29
 
 [node name="Main" type="Node2D" unique_id=864100458]
+metadata/_edit_vertical_guides_ = [-1.0, 1153.0, 1152.0]
+metadata/_edit_horizontal_guides_ = [0.0, 656.0]
+
+[node name="ZoomingCamera2D" type="Camera2D" parent="." unique_id=144933581]
+position = Vector2(576, 327)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 656
+script = ExtResource("1_qw60k")
 
 [node name="MapaCidade" parent="." unique_id=889191300 instance=ExtResource("1_1r6ip")]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
 
 [node name="NPCSpawns" type="Node2D" parent="MapaCidade/calcadas" parent_id_path=PackedInt32Array(889191300, 2067326937) index="1" unique_id=1994323401]
 
@@ -112,5 +125,6 @@ curve = SubResource("Curve2D_hfg1r")
 [node name="NPCHandler" type="Node2D" parent="." unique_id=916244482 node_paths=PackedStringArray("spawner_node")]
 script = ExtResource("2_qw60k")
 spawner_node = NodePath("../MapaCidade/calcadas/NPCSpawns")
+metadata/_edit_lock_ = true
 
 [editable path="MapaCidade"]
