@@ -1,0 +1,93 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://Scenes/UI/hud.gd" id="1_hud"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_barra"]
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="Barra" type="PanelContainer" parent="."]
+mouse_filter = 2
+offset_left = 10.0
+offset_top = 10.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_barra")
+
+[node name="VBox" type="VBoxContainer" parent="Barra"]
+mouse_filter = 2
+layout_mode = 2
+
+[node name="Titulo" type="Label" parent="Barra/VBox"]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "Influência"
+
+[node name="Linha" type="HBoxContainer" parent="Barra/VBox"]
+mouse_filter = 2
+layout_mode = 2
+
+[node name="Bar" type="ProgressBar" parent="Barra/VBox/Linha"]
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+min_value = -50.0
+max_value = 100.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="Barra/VBox/Linha"]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "0%"
+
+[node name="Menu" type="CenterContainer" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Menu"]
+layout_mode = 2
+
+[node name="Margin" type="MarginContainer" parent="Menu/Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 20
+
+[node name="VBox" type="VBoxContainer" parent="Menu/Panel/Margin"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Menu/Panel/Margin/VBox"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Cidade Limpa"
+horizontal_alignment = 1
+
+[node name="Text" type="Label" parent="Menu/Panel/Margin/VBox"]
+custom_minimum_size = Vector2(340, 0)
+layout_mode = 2
+text = "Arraste o lixo até a lixeira certa. Quanto mais você acerta, mais a cidade aprende a descartar direito."
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="Button" type="Button" parent="Menu/Panel/Margin/VBox"]
+layout_mode = 2
+text = "Jogar"

@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://oiqqltsjurqy"]
+
+[ext_resource type="Script" uid="uid://lkfr2ubjknx4" path="res://Scenes/Trash/Plastic/Bleach/bleach.gd" id="1_aj72y"]
+[ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="2_vwl3g"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
+size = Vector2(40, 49)
+
+[node name="Bleach" type="Area2D" unique_id=708426289]
+texture_filter = 1
+script = ExtResource("1_aj72y")
+
+[node name="TrashSprite" type="Sprite2D" parent="." unique_id=1394948295]
+texture = ExtResource("2_vwl3g")
+region_enabled = true
+region_rect = Rect2(58.982903, 16.71628, 37.9197, 46.08297)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919047460]
+position = Vector2(0, 0.5)
+shape = SubResource("RectangleShape2D_aqrox")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

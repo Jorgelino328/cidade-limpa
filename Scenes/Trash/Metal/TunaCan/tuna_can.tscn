@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://csrjy0cwiajxq"]
+
+[ext_resource type="Script" uid="uid://8lp64cqcyqxv" path="res://Scenes/Trash/Metal/TunaCan/tuna_can.gd" id="1_gd53v"]
+[ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="2_qnvfh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
+size = Vector2(24, 32)
+
+[node name="TunaCan" type="Area2D" unique_id=708426289]
+texture_filter = 1
+script = ExtResource("1_gd53v")
+
+[node name="TrashSprite" type="Sprite2D" parent="." unique_id=1394948295]
+texture = ExtResource("2_qnvfh")
+region_enabled = true
+region_rect = Rect2(303.76605, 31.500847, 25.58606, 32.552086)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919047460]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_aqrox")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

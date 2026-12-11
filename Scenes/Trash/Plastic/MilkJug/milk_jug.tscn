@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://csf5cm2uis185"]
+
+[ext_resource type="Script" uid="uid://bknm78dqnop3m" path="res://Scenes/Trash/Plastic/MilkJug/milk_jug.gd" id="1_xxdgl"]
+[ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="2_brhpa"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
+size = Vector2(42, 58)
+
+[node name="MilkJug" type="Area2D" unique_id=708426289]
+texture_filter = 1
+script = ExtResource("1_xxdgl")
+
+[node name="TrashSprite" type="Sprite2D" parent="." unique_id=1394948295]
+texture = ExtResource("2_brhpa")
+region_enabled = true
+region_rect = Rect2(18.462818, 0.18631744, 40.026337, 64.2528)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919047460]
+position = Vector2(0, 2)
+shape = SubResource("RectangleShape2D_aqrox")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

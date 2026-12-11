@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://b3ta2kf5ucuw2"]
+
+[ext_resource type="PackedScene" uid="uid://b1gv31ijudbe2" path="res://Scenes/Map/mapa_cidade.tscn" id="1_1r6ip"]
+[ext_resource type="Script" uid="uid://e3cgnhhth14n" path="res://Scenes/Main/zooming_camera_2d.gd" id="1_qw60k"]
+[ext_resource type="Script" uid="uid://bp0w2posgbprg" path="res://Scenes/Main/npc_handler.gd" id="2_qw60k"]
+[ext_resource type="Script" path="res://Scenes/Main/main.gd" id="3_main"]
+[ext_resource type="PackedScene" path="res://Scenes/UI/hud.tscn" id="4_hud"]
+
+[sub_resource type="Curve2D" id="Curve2D_lixft"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 420, -1, 0, 0, 0, 0, 419, 154, 0, 0, 0, 0, 431, 170, 0, 0, 0, 0, 432, 190, 0, 0, 0, 0, 429, 290, 0, 0, 0, 0, 734, 296, 0, 0, 0, 0, 733, 244, 0, 0, 0, 0, 801, 241, 0, 0, 0, 0, 799, 224, 0, 0, 0, 0, 836, 223, 0, 0, 0, 0, 836, 185, 0, 0, 0, 0, 954, 185, 0, 0, 0, 0, 955, 69, 0, 0, 0, 0, 946, 69, 0, 0, 0, 0, 946, -3, 0, 0, 0, 0, 514, -4, 0, 0, 0, 0, 514, -16, 0, 0, 0, 0, 420, -16, 0, 0, 0, 0, 420, -2, 0, 0, 0, 0, 99, 0, 0, 0, 0, 0, 99, -24, 0, 0, 0, 0, 45, -27, 0, 0, 0, 0, 43, -59, 0, 0, 0, 0, 1, -58, 0, 0, 0, 0, 0, 0)
+}
+point_count = 26
+
+[sub_resource type="Curve2D" id="Curve2D_qw60k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 94, 0, 0, 0, 0, 5, 94, 0, 0, 0, 0, 6, 179, 0, 0, 0, 0, 446, 175, 0, 0, 0, 0, 453, 171, 0, 0, 0, 0, 552, 172, 0, 0, 0, 0, 550, 274, 0, 0, 0, 0, 541, 279, 0, 0, 0, 0, 541, 291, 0, 0, 0, 0, 549, 299, 0, 0, 0, 0, 553, 394, 0, 0, 0, 0, 445, 397, 0, 0, 0, 0, 436, 399, 0, 0, 0, 0, 436, 479, 0, 0, 0, 0, 381, 477, 0, 0, 0, 0, 375, 490, 0, 0, 0, 0, 317, 492, 0, 0, 0, 0, 314, 477, 0, 0, 0, 0, 6, 477, 0, 0, 0, 0, 7, 401, 0, 0, 0, 0, 4, 397, 0, 0, 0, 0, -86, 395, 0, 0, 0, 0, -87, 298, 0, 0, 0, 0, -78, 285, 0, 0, 0, 0, -76, 186, 0, 0, 0, 0, -91, 173, 0, 0, 0, 0, -87, 100, 0, 0, 0, 0, -79, 88, 0, 0, 0, 0, -10, 88, 0, 0, 0, 0, -11, -4, 0, 0, 0, 0, -3, -7, 0, 0, 0, 0, 0, 0)
+}
+point_count = 33
+
+[sub_resource type="Curve2D" id="Curve2D_5yls4"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -201, -2, 0, 0, 0, 0, -212, -50, 0, 0, 0, 0, -273, -57, 0, 0, 0, 0, -276, -73, 0, 0, 0, 0, -312, -72, 0, 0, 0, 0, -312, -95, 0, 0, 0, 0, -278, -98, 0, 0, 0, 0, -276, -132, 0, 0, 0, 0, -310, -134, 0, 0, 0, 0, -309, -150, 0, 0, 0, 0, -273, -154, 0, 0, 0, 0, -272, -170, 0, 0, 0, 0, -242, -167, 0, 0, 0, 0, -240, -197, 0, 0, 0, 0, -378, -199, 0, 0, 0, 0, -373, -226, 0, 0, 0, 0, -442, -228, 0, 0, 0, 0, -437, -311, 0, 0, 0, 0, -536, -310, 0, 0, 0, 0, -534, -132, 0, 0, 0, 0, -525, -113, 0, 0, 0, 0, -526, -13, 0, 0, 0, 0, -550, 1, 0, 0, 0, 0, -593, -2, 0, 0, 0, 0, -598, -80, 0, 0, 0, 0, -835, -80, 0, 0, 0, 0, -835, -6, 0, 0, 0, 0, -535, 1, 0, 0, 0, 0, -534, 90, 0, 0, 0, 0, -460, 89, 0, 0, 0, 0, -454, 76, 0, 0, 0, 0, -152, 73, 0, 0, 0, 0, -148, 2, 0, 0, 0, 0, -190, 3, 0, 0, 0, 0, -188, -56, 0, 0, 0, 0, -151, -59, 0, 0, 0, 0, -148, -114, 0, 0, 0, 0, 2, -108, 0, 0, 0, 0, 0, 0)
+}
+point_count = 40
+
+[sub_resource type="Curve2D" id="Curve2D_p6jpk"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 49, -1, 0, 0, 0, 0, 56, 6, 0, 0, 0, 0, 76, 6, 0, 0, 0, 0, 77, -136, 0, 0, 0, 0, 59, -137, 0, 0, 0, 0, 60, -206, 0, 0, 0, 0, -87, -201, 0, 0, 0, 0, -84, -136, 0, 0, 0, 0, -387, -135, 0, 0, 0, 0, -387, -6, 0, 0, 0, 0, -460, -6, 0, 0, 0, 0, -459, 4, 0, 0, 0, 0, -886, 5, 0, 0, 0, 0, -884, -136, 0, 0, 0, 0, -469, -135, 0, 0, 0, 0, -469, -218, 0, 0, 0, 0, 62, -213, 0, 0, 0, 0, 63, -137, 0, 0, 0, 0, 5, -135, 0, 0, 0, 0, -4, -119, 0, 0, 0, 0, -4, -9, 0, 0, 0, 0, 0, 0)
+}
+point_count = 23
+
+[sub_resource type="Curve2D" id="Curve2D_2a143"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, -266, 3, 0, 0, 0, 0, -270, -139, 0, 0, 0, 0, -9, -135, 0, 0, 0, 0, -10, -215, 0, 0, 0, 0, -194, -214, 0, 0, 0, 0, -195, -284, 0, 0, 0, 0, -310, -287, 0, 0, 0, 0, -310, -219, 0, 0, 0, 0, -380, -217, 0, 0, 0, 0, -415, -213, 0, 0, 0, 0, -418, -441, 0, 0, 0, 0, -9, -442, 0, 0, 0, 0, -4, -133, 0, 0, 0, 0, 1, -124, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -266, 3)
+}
+point_count = 16
+
+[sub_resource type="Curve2D" id="Curve2D_xlvfx"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 2, -229, 0, 0, 0, 0, -416, -226, 0, 0, 0, 0, -415, 2, 0, 0, 0, 0, -374, -4, 0, 0, 0, 0, 107, -5, 0, 0, 0, 0, 116, 5, 0, 0, 0, 0, 305, 4, 0, 0, 0, 0, 313, -53, 0, 0, 0, 0, 370, -54, 0, 0, 0, 0, 379, -67, 0, 0, 0, 0, 377, -151, 0, 0, 0, 0, 348, -170, 0, 0, 0, 0, 312, -172, 0, 0, 0, 0, 309, -199, 0, 0, 0, 0, 124, -199, 0, 0, 0, 0, 123, -22, 0, 0, 0, 0, 487, -23, 0, 0, 0, 0, 489, -1, 0, 0, 0, 0, 506, 6, 0, 0, 0, 0, 521, 5, 0, 0, 0, 0, 522, 75, 0, 0, 0, 0, 461, 78, 0, 0, 0, 0, 459, 90, 0, 0, 0, 0, 400, 90, 0, 0, 0, 0, 396, 103, 0, 0, 0, 0, 394, 214, 0, 0, 0, 0, 73, 216, 0, 0, 0, 0, 73, 89, 0, 0, 0, 0, -5, 89, 0, 0, 0, 0, -6, 10, 0, 0, 0, 0, 0, 0)
+}
+point_count = 32
+
+[sub_resource type="Curve2D" id="Curve2D_y3v7k"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 91, 0, 0, 0, 0, -119, 92, 0, 0, 0, 0, -122, 175, 0, 0, 0, 0, -555, 176, 0, 0, 0, 0, -553, 87, 0, 0, 0, 0, -642, 90, 0, 0, 0, 0, -727, 91, 0, 0, 0, 0, -732, 106, 0, 0, 0, 0, -949, 106, 0, 0, 0, 0, -966, 82, 0, 0, 0, 0, -1033, 79, 0, 0, 0, 0, -1067, 93, 0, 0, 0, 0, -1063, 107, 0, 0, 0, 0, -648, 105, 0, 0, 0, 0, -650, 172, 0, 0, 0, 0, -646, 272, 0, 0, 0, 0, -636, 282, 0, 0, 0, 0, -638, 398, 0, 0, 0, 0, -547, 397, 0, 0, 0, 0, -518, 407, 0, 0, 0, 0, -302, 408, 0, 0, 0, 0, -299, 382, 0, 0, 0, 0, -138, 377, 0, 0, 0, 0, -136, 238, 0, 0, 0, 0, -112, 228, 0, 0, 0, 0, -108, 175, 0, 0, 0, 0, -120, 170, 0, 0, 0, 0, -122, 92, 0, 0, 0, 0, -11, 89, 0, 0, 0, 0, -11, -7, 0, 0, 0, 0, -2, -8, 0, 0, 0, 0, 0, 0)
+}
+point_count = 33
+
+[sub_resource type="Curve2D" id="Curve2D_hryqi"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -75, -2, 0, 0, 0, 0, -76, 98, 0, 0, 0, 0, -84, 107, 0, 0, 0, 0, -83, 118, 0, 0, 0, 0, -77, 124, 0, 0, 0, 0, -77, 218, 0, 0, 0, 0, -187, 219, 0, 0, 0, 0, -187, 299, 0, 0, 0, 0, -245, 301, 0, 0, 0, 0, -252, 312, 0, 0, 0, 0, -319, 310, 0, 0, 0, 0, -322, 318, 0, 0, 0, 0, -320, 438, 0, 0, 0, 0, -477, 439, 0, 0, 0, 0, -477, 393, 0, 0, 0, 0, -482, 402, 0, 0, 0, 0, -509, 400, 0, 0, 0, 0, -513, 403, 0, 0, 0, 0, -511, 408, 0, 0, 0, 0, -473, 407, 0, 0, 0, 0, -471, 442, 0, 0, 0, 0, -315, 441, 0, 0, 0, 0, -320, 301, 0, 0, 0, 0, -330, 298, 0, 0, 0, 0, -332, 230, 0, 0, 0, 0, -428, 225, 0, 0, 0, 0, -430, 168, 0, 0, 0, 0, -458, 165, 0, 0, 0, 0, -455, 61, 0, 0, 0, 0, -367, 55, 0, 0, 0, 0, -370, -1, 0, 0, 0, 0, -172, -6, 0, 0, 0, 0, 8, -7, 0, 0, 0, 0, 10, 28, 0, 0, 0, 0, -4, 25, 0, 0, 0, 0, 0, 0)
+}
+point_count = 37
+
+[sub_resource type="Curve2D" id="Curve2D_imbg2"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, -2, -88, 0, 0, 0, 0, -100, -87, 0, 0, 0, 0, -96, 91, 0, 0, 0, 0, -89, 107, 0, 0, 0, 0, -92, 223, 0, 0, 0, 0, -155, 223, 0, 0, 0, 0, -150, 155, 0, 0, 0, 0, -129, 154, 0, 0, 0, 0, -128, 139, 0, 0, 0, 0, -401, 138, 0, 0, 0, 0, -400, 219, 0, 0, 0, 0, -505, 221, 0, 0, 0, 0, -508, -5, 0, 0, 0, 0, -101, -6, 0, 0, 0, 0, -91, -85, 0, 0, 0, 0, -13, -84, 0, 0, 0, 0, -5, -72, 0, 0, 0, 0, -7, -4, 0, 0, 0, 0, -6, 8, 0, 0, 0, 0, 23, 4, 0, 0, 0, 0, 446, 8, 0, 0, 0, 0, 444, -4, 0, 0, 0, 0, 0, 0)
+}
+point_count = 24
+
+[sub_resource type="Curve2D" id="Curve2D_hfg1r"]
+_data = {
+"points": PackedVector2Array(0, 0, 0, 0, 0, 1, 0, 0, 0, 0, -117, -3, 0, 0, 0, 0, -118, 75, 0, 0, 0, 0, 183, 74, 0, 0, 0, 0, 182, 164, 0, 0, 0, 0, 259, 164, 0, 0, 0, 0, 262, 273, 0, 0, 0, 0, 272, 287, 0, 0, 0, 0, 421, 289, 0, 0, 0, 0, 423, 247, 0, 0, 0, 0, 474, 245, 0, 0, 0, 0, 504, 244, 0, 0, 0, 0, 506, 251, 0, 0, 0, 0, 493, 251, 0, 0, 0, 0, 483, 248, 0, 0, 0, 0, 429, 252, 0, 0, 0, 0, 428, 286, 0, 0, 0, 0, 582, 287, 0, 0, 0, 0, 588, 160, 0, 0, 0, 0, 644, 161, 0, 0, 0, 0, 656, 147, 0, 0, 0, 0, 710, 144, 0, 0, 0, 0, 712, 78, 0, 0, 0, 0, 279, 73, 0, 0, 0, 0, 261, 64, 0, 0, 0, 0, 191, 64, 0, 0, 0, 0, 127, 59, 0, 0, 0, 0, 127, -3, 0, 0, 0, 0, 0, 1)
+}
+point_count = 29
+
+[node name="Main" type="Node2D" unique_id=864100458]
+script = ExtResource("3_main")
+metadata/_edit_vertical_guides_ = [-1.0, 1153.0, 1152.0]
+metadata/_edit_horizontal_guides_ = [0.0, 656.0]
+
+[node name="ZoomingCamera2D" type="Camera2D" parent="." unique_id=144933581]
+position = Vector2(576, 327)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 656
+script = ExtResource("1_qw60k")
+
+[node name="MapaCidade" parent="." unique_id=889191300 instance=ExtResource("1_1r6ip")]
+metadata/_edit_lock_ = true
+metadata/_edit_group_ = true
+
+[node name="NPCSpawns" type="Node2D" parent="MapaCidade/praca" parent_id_path=PackedInt32Array(889191300, 230139420) index="4" unique_id=1994323401]
+
+[node name="Path1" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=289471476]
+position = Vector2(5, 118)
+curve = SubResource("Curve2D_lixft")
+
+[node name="Path2" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=1843416493]
+position = Vector2(514, 12)
+curve = SubResource("Curve2D_qw60k")
+
+[node name="Path3" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=41903931]
+position = Vector2(958, 415)
+curve = SubResource("Curve2D_5yls4")
+
+[node name="Path4" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=1294919868]
+position = Vector2(892, 624)
+curve = SubResource("Curve2D_p6jpk")
+
+[node name="Path5" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=1626703235]
+position = Vector2(433, 626)
+curve = SubResource("Curve2D_2a143")
+
+[node name="Path6" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=1569995143]
+position = Vector2(430, 413)
+curve = SubResource("Curve2D_xlvfx")
+
+[node name="Path7" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=1022722713]
+position = Vector2(1073, 12)
+curve = SubResource("Curve2D_y3v7k")
+
+[node name="Path8" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=401366201]
+position = Vector2(1140, 190)
+curve = SubResource("Curve2D_hryqi")
+
+[node name="Path9" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=1826171837]
+position = Vector2(522, 189)
+curve = SubResource("Curve2D_imbg2")
+
+[node name="Path10" type="Path2D" parent="MapaCidade/praca/NPCSpawns" unique_id=1749737940]
+position = Vector2(241, 342)
+curve = SubResource("Curve2D_hfg1r")
+
+[node name="NPCHandler" type="Node2D" parent="." unique_id=916244482 node_paths=PackedStringArray("spawner_node")]
+script = ExtResource("2_qw60k")
+spawner_node = NodePath("../MapaCidade/praca/NPCSpawns")
+metadata/_edit_lock_ = true
+
+[node name="HUD" parent="." instance=ExtResource("4_hud")]
+
+[editable path="MapaCidade"]

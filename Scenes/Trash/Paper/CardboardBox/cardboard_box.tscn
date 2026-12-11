@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://k1stwggoqtwu"]
+
+[ext_resource type="Script" uid="uid://ngj07v8r3anv" path="res://Scenes/Trash/Paper/CardboardBox/cardboard_box.gd" id="1_5vpmc"]
+[ext_resource type="Texture2D" uid="uid://30fj3wup6oyb" path="res://Assets/AssetPacks/Recycle Items/recycle_items.png" id="2_jffkd"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_aqrox"]
+size = Vector2(52, 49)
+
+[node name="CardboardBox" type="Area2D" unique_id=708426289]
+texture_filter = 1
+script = ExtResource("1_5vpmc")
+
+[node name="TrashSprite" type="Sprite2D" parent="." unique_id=1394948295]
+texture = ExtResource("2_jffkd")
+region_enabled = true
+region_rect = Rect2(96.489174, 12.530323, 53.976067, 51.52261)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=919047460]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_aqrox")
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

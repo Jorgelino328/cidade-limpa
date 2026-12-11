@@ -1,0 +1,88 @@
+[gd_scene format=3 uid="uid://b8yibblcgvufg"]
+
+[ext_resource type="Texture2D" uid="uid://boiprjq3blgbe" path="res://Assets/AssetPacks/Victims and Villagers/VictimsAndVillagers.png" id="1_3am0f"]
+[ext_resource type="Script" uid="uid://d2on4doq4w747" path="res://Scenes/NPC/npc.gd" id="1_bjna2"]
+[ext_resource type="PackedScene" uid="uid://d10fqdfj842xq" path="res://Scenes/TrashSpawner/TrashSpawner.tscn" id="3_0s07e"]
+
+[sub_resource type="Animation" id="Animation_bjna2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("NPCSprite:scale:y")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [1.0]
+}
+
+[sub_resource type="Animation" id="Animation_aqj1y"]
+resource_name = "trash_left"
+length = 0.4
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCSprite:scale:y")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.19999999, 0.39999998),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [1.0, 1.2, 1.0]
+}
+
+[sub_resource type="Animation" id="Animation_0s07e"]
+resource_name = "walk"
+length = 0.5
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("NPCSprite:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.25),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(0, 0), Vector2(0, 1)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_aqj1y"]
+_data = {
+&"RESET": SubResource("Animation_bjna2"),
+&"litter": SubResource("Animation_aqj1y"),
+&"walk": SubResource("Animation_0s07e")
+}
+
+[node name="NPC" type="PathFollow2D" unique_id=2112973621]
+texture_filter = 1
+rotates = false
+script = ExtResource("1_bjna2")
+
+[node name="NPCSprite" type="Sprite2D" parent="." unique_id=666932284]
+texture = ExtResource("1_3am0f")
+hframes = 12
+vframes = 13
+
+[node name="TrashSpawner" parent="NPCSprite" unique_id=20065892 instance=ExtResource("3_0s07e")]
+position = Vector2(39.000004, 2.0000002)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=915940215]
+libraries/ = SubResource("AnimationLibrary_aqj1y")
