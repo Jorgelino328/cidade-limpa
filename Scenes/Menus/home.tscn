@@ -67,6 +67,10 @@ text = "SAIR"
 
 [node name="home_camera" type="Camera2D" parent="." unique_id=221815721]
 zoom = Vector2(1.5, 1.5)
+limit_left = 0
+limit_top = 0
+limit_right = 1152
+limit_bottom = 656
 script = ExtResource("3_cq5sb")
 
 [connection signal="pressed" from="CanvasLayer/VBoxContainer/VBoxContainer/Jogar" to="." method="_on_jogar_pressed"]

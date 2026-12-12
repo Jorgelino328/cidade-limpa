@@ -2,27 +2,49 @@ extends Node2D
 
 @onready var npc = preload("res://Scenes/NPC/npc.tscn")
 
-@export var npc_amount : int = 10 # Max of 70 unique sprites
+@export var npc_amount : int = 12 # Max of 70 unique sprites
 @export var spawner_node : Node2D
 
+var npcs : Array = []
 var _available_coords: Array[Vector2] = []
-
-signal populate_map
 
 func _ready() -> void:
 	reset_sprite_pool()
-	call_deferred("_spawn_npcs")
-
-func _spawn_npcs() -> void:
 	for n in npc_amount:
-		var npc_inst = npc.instantiate()
-		var spwn_max = spawner_node.get_child_count()
-		var rand_child = randi_range(0, spwn_max - 1)
-		var spawn_point = spawner_node.get_child(rand_child)
-		spawn_point.add_child(npc_inst)
-		npc_inst.get_child(0).frame_coords = get_sprite()
-		populate_map.emit(npc_inst)
-	
+		add_npc()
+	GameState.influence_changed.connect(_on_influence_changed)
+
+
+func add_npc() -> void:
+	var npc_inst = npc.instantiate()
+	var spawn_point = spawner_node.get_children().pick_random()
+	spawn_point.add_child(npc_inst)
+	npc_inst.get_child(0).frame_coords = get_sprite()
+	npcs.append(npc_inst)
+
+
+func _on_influence_changed(value: float) -> void:
+	var good_step = GameState.MAX_INFLUENCE / npcs.size()
+	var bad_step = -GameState.MIN_INFLUENCE / (npcs.size() / 2)
+	set_group(NPC.State.GOOD, int(maxf(value, 0.0) / good_step))
+	set_group(NPC.State.BAD, int(maxf(-value, 0.0) / bad_step))
+
+
+func set_group(state: NPC.State, wanted: int) -> void:
+	var current = npcs.filter(func(n): return n.state == state)
+	while current.size() < wanted:
+		var neutral = npcs.filter(func(n): return n.state == NPC.State.NEUTRAL)
+		if neutral.is_empty():
+			break
+		var n = neutral.pick_random()
+		n.set_state(state)
+		current.append(n)
+	while current.size() > wanted:
+		var n = current.pick_random()
+		n.set_state(NPC.State.NEUTRAL)
+		current.erase(n)
+
+
 func get_sprite() -> Vector2:
 	if _available_coords.is_empty():
 		push_warning("All sprites in the pool have been used; resetting pool.")

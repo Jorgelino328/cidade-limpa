@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cblb8o5ko77w1" path="res://Assets/Custom/lixeiras.png" id="2_j8x2a"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_j8x2a"]
-size = Vector2(8, 15)
+size = Vector2(10, 19)
 
 [node name="TrashCan" type="Area2D" unique_id=923974799]
 texture_filter = 1
@@ -17,7 +17,7 @@ vframes = 3
 metadata/_edit_group_ = true
 
 [node name="BinShape" type="CollisionShape2D" parent="." unique_id=2140107562]
-position = Vector2(0, 0.5)
+position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_j8x2a")
 
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]

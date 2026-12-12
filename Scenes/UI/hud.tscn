@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://bsnl7bxp3rhl2"]
+
+[ext_resource type="Script" uid="uid://cjqw8rct1eho2" path="res://Scenes/UI/hud.gd" id="1_hud"]
+[ext_resource type="Texture2D" uid="uid://beq8w2cieocw6" path="res://Assets/message.png" id="2_message"]
+[ext_resource type="FontFile" uid="uid://bivphqhhghg50" path="res://Assets/PressStart2P-Regular.ttf" id="3_font"]
+
+[sub_resource type="Theme" id="Theme_hud"]
+default_font = ExtResource("3_font")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hud"]
+content_margin_left = 14.0
+content_margin_top = 10.0
+content_margin_right = 14.0
+content_margin_bottom = 12.0
+texture = ExtResource("2_message")
+texture_margin_left = 4.0
+texture_margin_top = 4.0
+texture_margin_right = 4.0
+texture_margin_bottom = 4.0
+region_rect = Rect2(0, 0, 16, 16)
+modulate_color = Color(0.54141563, 0.6948309, 0.542641, 1)
+
+[node name="HUD" type="CanvasLayer" unique_id=439040930]
+script = ExtResource("1_hud")
+
+[node name="Barra" type="PanelContainer" parent="." unique_id=377438604]
+offset_left = 10.0
+offset_top = 10.0
+mouse_filter = 2
+theme = SubResource("Theme_hud")
+theme_override_styles/panel = SubResource("StyleBoxTexture_hud")
+
+[node name="VBox" type="VBoxContainer" parent="Barra" unique_id=1768864273]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Titulo" type="Label" parent="Barra/VBox" unique_id=632536960]
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "Influência"
+
+[node name="Linha" type="HBoxContainer" parent="Barra/VBox" unique_id=107030601]
+layout_mode = 2
+mouse_filter = 2
+
+[node name="Bar" type="ProgressBar" parent="Barra/VBox/Linha" unique_id=471047774]
+modulate = Color(0.21176471, 0.99607843, 0, 1)
+custom_minimum_size = Vector2(240, 24)
+layout_mode = 2
+size_flags_vertical = 4
+mouse_filter = 2
+min_value = -50.0
+max_value = 100.0
+show_percentage = false
+
+[node name="Percent" type="Label" parent="Barra/VBox/Linha" unique_id=360528765]
+custom_minimum_size = Vector2(60, 0)
+layout_mode = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 8
+theme_override_font_sizes/font_size = 22
+text = "0%"

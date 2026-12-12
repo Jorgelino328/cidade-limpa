@@ -19,6 +19,8 @@ config/icon="res://icon.svg"
 
 MouseState="*uid://dyan23c7finme"
 TrashTypes="*uid://34i1np3y772a"
+AudioManager="*res://Globals/audio_manager.gd"
+GameState="*res://Globals/game_state.gd"
 Transition="*uid://684nbjy8x0yq"
 
 [display]

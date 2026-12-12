@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bgv8gq4f1r2nd" path="res://Scenes/Main/main.gd" id="1_5yls4"]
 [ext_resource type="Script" uid="uid://e3cgnhhth14n" path="res://Scenes/Main/zooming_camera_2d.gd" id="1_qw60k"]
 [ext_resource type="Script" uid="uid://bp0w2posgbprg" path="res://Scenes/Main/npc_handler.gd" id="2_qw60k"]
+[ext_resource type="PackedScene" uid="uid://bsnl7bxp3rhl2" path="res://Scenes/UI/hud.tscn" id="3_hud"]
 
 [sub_resource type="Curve2D" id="Curve2D_lixft"]
 _data = {
@@ -86,6 +87,21 @@ script = ExtResource("1_qw60k")
 metadata/_edit_lock_ = true
 metadata/_edit_group_ = true
 
+[node name="LixeiraMetal" parent="MapaCidade/praca/Lixeiras" parent_id_path=PackedInt32Array(889191300, 2079963972) index="0" unique_id=482022193]
+position = Vector2(703.59125, 304.54126)
+scale = Vector2(1.5, 1.5)
+
+[node name="LixeiraPlastico" parent="MapaCidade/praca/Lixeiras" parent_id_path=PackedInt32Array(889191300, 2079963972) index="1" unique_id=923974799]
+position = Vector2(727.5773, 288.51276)
+scale = Vector2(1.5, 1.5)
+
+[node name="LixeiraVidro" parent="MapaCidade/praca/Lixeiras" parent_id_path=PackedInt32Array(889191300, 2079963972) index="2" unique_id=403949799]
+scale = Vector2(1.5, 1.5)
+
+[node name="LixeiraPapel" parent="MapaCidade/praca/Lixeiras" parent_id_path=PackedInt32Array(889191300, 2079963972) index="3" unique_id=935899922]
+position = Vector2(775.5493, 304.54123)
+scale = Vector2(1.5, 1.5)
+
 [node name="NPCSpawns" type="Node2D" parent="MapaCidade/calcadas" parent_id_path=PackedInt32Array(889191300, 2067326937) index="1" unique_id=1994323401]
 
 [node name="Path1" type="Path2D" parent="MapaCidade/calcadas/NPCSpawns" unique_id=289471476]
@@ -132,5 +148,7 @@ curve = SubResource("Curve2D_hfg1r")
 script = ExtResource("2_qw60k")
 spawner_node = NodePath("../MapaCidade/calcadas/NPCSpawns")
 metadata/_edit_lock_ = true
+
+[node name="HUD" parent="." unique_id=1270481407 instance=ExtResource("3_hud")]
 
 [editable path="MapaCidade"]

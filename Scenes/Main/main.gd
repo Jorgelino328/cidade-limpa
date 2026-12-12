@@ -1,52 +1,70 @@
 extends Node2D
 
-@onready var trashcans = $MapaCidade/praca/Lixeiras
-@onready var trash_zone = $TrashZone
-@onready var npc_handler = $NPCHandler
-@onready var canvas = $CanvasLayer
+@export var initial_trash: int = 30
 
-const GAME_OVER_PATH = "res://Scenes/Menus/derrota.tscn"
-const GAME_WIN_PATH = "res://Scenes/Menus/vitoria.tscn"
-var popup_msg = preload("res://Scenes/UI/Message.tscn")
+@onready var lanes: Node = $MapaCidade/calcadas/NPCSpawns
+@onready var trash_zone: Node = $TrashZone
+@onready var canvas: CanvasLayer = $CanvasLayer
 
-var influence = 0
-var msg_shown = false
-var clean_mode = false
-var npc_list : Array = []
+const GAME_OVER_PATH := "res://Scenes/Menus/derrota.tscn"
+const GAME_WIN_PATH := "res://Scenes/Menus/vitoria.tscn"
+const POPUP_MESSAGE := preload("res://Scenes/UI/Message.tscn")
+const MAX_TRASH := 100
+
+var _influence_message_shown := false
+
 
 func _ready() -> void:
-	npc_handler.populate_map.connect(_on_populate_map)
-	for t in trashcans.get_children():
-		t.correct_trash.connect(_on_correct_trash)
-		t.incorrect_trash.connect(_on_incorrect_trash)
+	GameState.started.connect(scatter_trash)
+	GameState.influence_changed.connect(_on_influence_changed)
+	GameState.victory.connect(_on_victory)
+	GameState.game_over.connect(_on_game_over)
 	show_msg(" Use Z e X para controlar o zoom do mapa! ")
+	GameState.start()
 
-func _process(delta: float) -> void:
-	if influence > 5 and trash_zone.get_child_count() == 0:
-		Transition.change_scene(GAME_WIN_PATH)
-	if trash_zone.get_child_count() > 100:
-		Transition.change_scene(GAME_OVER_PATH)
 
-func _on_populate_map(npc):
-	npc_list.append(npc)
+func _process(_delta: float) -> void:
+	if not GameState.playing:
+		return
 
-func update_influence():
-	for n in npc_list:
-		n.update_influence(influence)
+	var trash_count := 0
+	for trash in get_tree().get_nodes_in_group("trash"):
+		if not trash.is_queued_for_deletion():
+			trash_count += 1
 
-func _on_correct_trash(trash_type):
-	influence += 1
-	if influence > 5 and !msg_shown:
+	if trash_count >= MAX_TRASH:
+		GameState.trigger_game_over()
+	else:
+		GameState.check_victory(trash_count)
+
+
+func scatter_trash() -> void:
+	var paths: Array[Node] = lanes.get_children()
+	for _i in initial_trash:
+		var path: Path2D = paths.pick_random()
+		var spot := path.curve.sample_baked(randf() * path.curve.get_baked_length())
+		var trash := TrashFactory.random_item()
+		trash_zone.add_child(trash)
+		trash.global_position = path.to_global(spot) + Vector2(randf_range(-3, 3), randf_range(-3, 3))
+
+
+func _on_influence_changed(value: float) -> void:
+	if value > 5.0 and not _influence_message_shown:
+		_influence_message_shown = true
 		show_msg(" Os moradores estão aprendendo a reciclar com você! ")
-		msg_shown = true
-		
-	update_influence()
-	
-func _on_incorrect_trash(trash_type):
-	influence -= 1
-	update_influence()
 
-func show_msg(msg):
-	var msg_inst = popup_msg.instantiate()
+
+func _on_victory() -> void:
+	AudioManager.play_win_game()
+	Transition.change_scene(GAME_WIN_PATH)
+
+
+func _on_game_over() -> void:
+	AudioManager.play_lose_game()
+	Transition.change_scene(GAME_OVER_PATH)
+
+
+func show_msg(msg: String) -> void:
+	var msg_inst = POPUP_MESSAGE.instantiate()
 	msg_inst.msg = msg
 	canvas.add_child(msg_inst)
